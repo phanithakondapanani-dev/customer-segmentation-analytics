@@ -1,28 +1,40 @@
 # Customer Segmentation & E-commerce Analytics
 
-Guided portfolio project using a publicly accessible dataset. The starter implementation is AI-assisted; reproduce it, validate results, and document your own changes before presenting it as completed work.
+Use purchase history to group customers by recency, frequency, and spend.
 
-## Business objective
-Customer Segmentation & E-commerce Analytics: answer the business questions in the interview guide with reproducible metrics and practical recommendations.
+## Run the dashboard
 
-## Setup (Python 3.10+)
-1. Download Online Retail.xlsx from UCI (CC BY 4.0, Chen 2015, DOI 10.24432/C5BW33). Save as data/input.xlsx.
-2. `python -m venv .venv` and activate it (`source .venv/bin/activate` on macOS; `.venv\Scripts\activate` on Windows).
-3. `pip install -r requirements.txt`
-4. `python run.py`
-5. Open `output/dashboard.html` in a browser. SQL results and clean fact CSV are also generated.
+Download the dataset from [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail). Download and unzip **Online Retail**, then use the Excel workbook inside. Keep the original filename.
 
-## Files
-- `run.py`: preparation, aggregation, SQL execution and interactive HTML dashboard generation.
-- `sql/analysis.sql`: SQLite queries.
-- `powerbi.md`: report construction and DAX measures.
-- `interview.md`: practice and validation.
+Open a terminal in this project folder. With Python 3.10 or newer, use the block for your computer. Replace the quoted example with the actual file path.
 
-## Results to document after running
-Record source and analyzed row counts, key metrics, three findings with supporting numbers, two recommendations, and one limitation. Do not invent results. Add your own dashboard screenshot after validating totals.
+**macOS / Linux**
 
-## Data attribution
-https://archive.ics.uci.edu/dataset/352/online+retail
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run.py "/path/to/Online Retail.xlsx"
+```
 
-## Publish
-Create a public GitHub repo under your own account. Upload this directory (excluding raw data and row-level outputs). After reviewing source terms and output contents, copy `output/dashboard.html` to `docs/index.html`, commit it and enable GitHub Pages from main /docs. Add its actual URL to this README and resume. The HTML uses Plotly, not Power BI; create the Power BI version separately.
+**Windows PowerShell**
+
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe run.py "C:\path\to\Online Retail.xlsx"
+```
+
+Open `output/dashboard.html` in your browser. For future runs, use just the last command. The `output/` folder also contains the cleaned data, summary tables, and SQL results.
+
+## Validated sample results
+
+541,909 source rows, 397,884 qualifying purchase lines, 4,338 identified customers, £8,911,407.90 gross purchase revenue, and 65.58% repeat buyers. Revenue omits returns and purchases without a customer ID. Dataset by Chen (2015), CC BY 4.0, DOI 10.24432/C5BW33.
+
+## Project files
+
+- `run.py` loads the data, calculates metrics, runs the SQLite queries, and builds the interactive Plotly dashboard.
+- `sql/analysis.sql` contains the analysis queries.
+- [Power BI instructions](powerbi.md) and [interview practice](interview.md) are optional.
+- [Dataset details](data/README.md) list the required columns. Keep raw data and row-level exports local.
+
+The starter implementation was AI-assisted. Review the analysis and explain the checks in your own words when presenting it.
