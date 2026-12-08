@@ -2,9 +2,25 @@
 
 Use purchase history to group customers by recency, frequency, and spend.
 
+## Findings
+
+The analysis retained **397,884 of 541,909 source rows** and identified **4,338 customers**. Repeat buyers accounted for 65.58% of customers, and median recency was 51 days.
+
+- **Active repeat customers** numbered 1,725 and contributed £7.09 million of the £8.91 million in qualifying purchase revenue. This segment had at least three qualifying invoices and a purchase within 90 days.
+- **1,449 customers were inactive for more than 90 days.** Their purchase history gives you a starting point for testing a win-back campaign.
+- **The United Kingdom led reported revenue** at £7.31 million. Totals exclude cancellations, returns, nonpositive purchase lines, and rows without customer IDs. The revenue figure measures gross qualifying purchases.
+
+## Dashboard preview
+
+![Customer dashboard showing purchase revenue, repeat buyers, customer segments, top countries, and order frequency](docs/images/dashboard.png)
+
+## Dataset and attribution
+
+Daqing Chen (2015), [Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail), UCI Machine Learning Repository. [DOI 10.24432/C5BW33](https://doi.org/10.24432/C5BW33). Published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project filters the transactions and derives customer segments and aggregate metrics.
+
 ## Run the dashboard
 
-Download the dataset from [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail). Download and unzip **Online Retail**, then use the Excel workbook inside. Keep the original filename.
+Download and unzip **Online Retail** from UCI. Use the Excel workbook inside. Keep the original filename.
 
 Open a terminal in this project folder. With Python 3.10 or newer, use the block for your computer. Replace the quoted example with the actual file path.
 
@@ -26,9 +42,9 @@ py -3 -m venv .venv
 
 Open `output/dashboard.html` in your browser. For future runs, use just the last command. The `output/` folder also contains the cleaned data, summary tables, and SQL results.
 
-## Validated sample results
+## Validation
 
-541,909 source rows, 397,884 qualifying purchase lines, 4,338 identified customers, £8,911,407.90 gross purchase revenue, and 65.58% repeat buyers. Revenue omits returns and purchases without a customer ID. Dataset by Chen (2015), CC BY 4.0, DOI 10.24432/C5BW33.
+The pipeline ran end to end on the sample above. Headline metrics and SQL exports were checked against calculations from the source file, and all three dashboard charts were rendered in Chrome.
 
 ## Project files
 
